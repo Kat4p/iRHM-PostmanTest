@@ -1,0 +1,1931 @@
+{
+	"info": {
+		"_postman_id": "afed3ea1-0f0d-42bf-9fe9-68ebf513154c",
+		"name": "iHRM",
+		"description": "保留原有全部测试用例。登录成功将 data 保存为环境变量 env_token；新增成功将 data.id 保存为环境变量 env_id。员工 CRUD 请求统一使用这两个环境变量。",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "登录",
+			"item": [
+				{
+					"name": "登录成功",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "手机号未注册",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{test_mobile}}\",\"password\":\"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "密码错误",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\",\"password\":\"929itheima.CN032@.20260817\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "手机号为空",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\": null,\"password\": \"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "手机号有特殊字符、字母",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002!\",\"password\":\"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "10位手机号",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"1380000000\",\"password\":\"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "12位手机号",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"138000000020\",\"password\":\"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "密码为空",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\",\"password\": null}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "密码有特殊字符、字母",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\",\"password\":\"929itheima.CN032@.20260818————\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "1位密码",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\",\"password\":\"9\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "100位密码",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobile\":\"13800000002\",\r\n    \"password\":\"5839274619047382516093847261509283746501928374650192837465019283746501928374650192837465019283\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "多参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\",\"password\":\"929itheima.CN032@.20260818\",\"verify_code\" : \"8888\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "少参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"13800000002\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "无参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无参登录触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "错误参数",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"phone\":\"13800000002\",\"password\":\"929itheima.CN032@.20260818\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "添加员工",
+			"item": [
+				{
+					"name": "登录成功-提取令牌",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-必选",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-多参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\",\"abc\" : \"111\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0添加员工-手机号为空",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无效新增触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : null,\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0添加员工-id为空",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : null}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0添加员工-少参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0添加员工-无参",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无效新增触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0添加员工-全部",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "查询员工",
+			"item": [
+				{
+					"name": "登录成功-提取令牌",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-提取id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('查询结果关联 env_id', function () { pm.expect(body.data.id).to.eql(pm.environment.get('env_id')); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0查询员工失败",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无效员工主键触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{invalid_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{invalid_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询员工列表",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('分页数据结构正确', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data).to.have.property('total'); pm.expect(body.data).to.have.property('rows'); pm.expect(body.data.rows).to.be.an('array'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user?page=1&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "修改员工",
+			"item": [
+				{
+					"name": "登录成功-提取令牌",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-提取id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "修改员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{test_updated_username}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0修改员工失败",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无效员工主键触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{test_updated_username}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{invalid_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{invalid_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "删除员工",
+			"item": [
+				{
+					"name": "登录成功-提取令牌",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-提取id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "删除员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.environment.unset('env_id');"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "0删除员工失败",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('无效员工主键触发服务器错误响应', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(99999); pm.expect(body.message).to.eql('抱歉，系统繁忙，请稍后重试！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{invalid_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{invalid_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "员工操作",
+			"item": [
+				{
+					"name": "登录成功-提取令牌",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('登录令牌有效并保存至 env_token', function () { pm.expect(body.data).to.be.a('string').and.not.empty; pm.environment.set('env_token', body.data); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "添加员工-提取id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"username\" : \"{{test_username}}\",\"mobile\" : \"{{test_mobile}}\",\"workNumber\" : \"{{test_work_number}}\"}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('查询结果关联 env_id', function () { pm.expect(body.data.id).to.eql(pm.environment.get('env_id')); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "修改员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{test_updated_username}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "删除员工",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.environment.unset('env_id');"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user/{{env_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user",
+								"{{env_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询员工列表",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"var body = pm.response.json();",
+									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });",
+									"pm.test('分页数据结构正确', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data).to.have.property('total'); pm.expect(body.data).to.have.property('rows'); pm.expect(body.data.rows).to.be.an('array'); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{env_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/sys/user?page=1&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"sys",
+								"user"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"if (pm.info.requestName.indexOf('添加员工') !== -1) {",
+					"  var suffix = Date.now().toString().slice(-8);",
+					"  pm.collectionVariables.set('test_username', 'postman_' + suffix);",
+					"  pm.collectionVariables.set('test_mobile', '139' + suffix);",
+					"  pm.collectionVariables.set('test_work_number', 'PM' + suffix);",
+					"}",
+					"if (pm.info.requestName.indexOf('修改员工') !== -1) { pm.collectionVariables.set('test_updated_username', 'postman_updated_' + Date.now().toString().slice(-8)); }"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8090"
+		},
+		{
+			"key": "test_username",
+			"value": "postman_22635351"
+		},
+		{
+			"key": "test_mobile",
+			"value": "13922635351"
+		},
+		{
+			"key": "test_work_number",
+			"value": "PM22635351"
+		},
+		{
+			"key": "test_updated_username",
+			"value": "postman_updated_22636574"
+		}
+	]
+}
