@@ -1,0 +1,268 @@
+{
+  "info": {
+    "_postman_id": "e46e7fd7-7e8f-4ff3-b806-201669144d50",
+    "name": "iHRM 修订断言：员工 CRUD（data.id 关联）",
+    "description": "新增接口返回完整员工对象；后续查询、修改、删除统一使用 data.id。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8090",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "单名员工完整 CRUD",
+      "item": [
+        {
+          "name": "1. 登录并保存 token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('登录状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('登录成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('登录业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('登录令牌有效', function () { pm.expect(jsonData.data).to.be.a('string').and.not.empty; });",
+                  "pm.environment.set('employee_token', jsonData.data);",
+                  "var suffix = Date.now().toString().slice(-8);",
+                  "pm.collectionVariables.set('single_mobile', '136' + suffix);",
+                  "pm.collectionVariables.set('single_username', 'single_' + suffix);",
+                  "pm.collectionVariables.set('single_work_number', '9' + suffix);",
+                  "pm.collectionVariables.set('single_updated_username', 'single_updated_' + suffix);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mobile\":\"{{login_mobile}}\",\"password\":\"{{login_password}}\"}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. 添加员工并提取 data.id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });",
+                  "pm.test('新增响应返回员工对象', function () { pm.expect(jsonData.data).to.be.an('object'); });",
+                  "pm.test('新增响应包含真实员工 ID', function () { pm.expect(jsonData.data.id).to.be.a('string').and.not.empty; });",
+                  "pm.test('新增响应员工手机号正确', function () { pm.expect(jsonData.data.mobile).to.eql(pm.collectionVariables.get('single_mobile')); });",
+                  "pm.test('新增响应员工姓名正确', function () { pm.expect(jsonData.data.username).to.eql(pm.collectionVariables.get('single_username')); });",
+                  "pm.environment.set('employee_id', jsonData.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{single_username}}\",\"mobile\":\"{{single_mobile}}\",\"timeOfEntry\":\"2026-08-04\",\"formOfEmployment\":\"1\",\"workNumber\":\"{{single_work_number}}\",\"departmentName\":\"人事部\",\"departmentId\":\"1175311267684352000\",\"correctionTime\":\"2026-08-19T16:00:00.000Z\"}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. 按 data.id 查询新增员工",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });",
+                  "pm.test('查询员工手机号正确', function () { pm.expect(jsonData.data.mobile).to.eql(pm.collectionVariables.get('single_mobile')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user/{{employee_id}}"
+          },
+          "response": []
+        },
+        {
+          "name": "4. 按 data.id 修改员工",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user/{{employee_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{single_updated_username}}\"}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. 按 data.id 查询修改后的员工",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });",
+                  "pm.test('查询到修改后的名称', function () { pm.expect(jsonData.data.username).to.eql(pm.collectionVariables.get('single_updated_username')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user/{{employee_id}}"
+          },
+          "response": []
+        },
+        {
+          "name": "6. 按 data.id 删除员工",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });",
+                  "pm.environment.unset('employee_id');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user/{{employee_id}}"
+          },
+          "response": []
+        },
+        {
+          "name": "7. 查询员工列表",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test('HTTP 状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('业务成功', function () { pm.expect(jsonData.success).to.eql(true); });",
+                  "pm.test('业务码为 10000', function () { pm.expect(jsonData.code).to.eql(10000); });",
+                  "pm.test('业务消息正确', function () { pm.expect(jsonData.message).to.eql('操作成功！'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{employee_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/sys/user?page=1&size=10"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
