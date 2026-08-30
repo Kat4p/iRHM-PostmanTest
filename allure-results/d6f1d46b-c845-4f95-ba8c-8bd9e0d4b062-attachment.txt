@@ -1,0 +1,4 @@
+var body = pm.response.json();
+pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });
+pm.test('业务响应成功', function () { pm.expect(body.success).to.eql(true); pm.expect(body.code).to.eql(10000); pm.expect(body.message).to.eql('操作成功！'); });
+pm.test('新增响应包含员工主键并保存至 env_id', function () { pm.expect(body.data).to.be.an('object'); pm.expect(body.data.id).to.be.a('string').and.not.empty; pm.environment.set('env_id', body.data.id); });

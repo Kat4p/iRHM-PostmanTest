@@ -58,12 +58,12 @@
 						{
 							"listen": "test",
 							"script": {
-								"type": "text/javascript",
 								"exec": [
 									"var body = pm.response.json();",
 									"pm.test('HTTP 状态为 200', function () { pm.response.to.have.status(200); });",
 									"pm.test('登录失败响应正确', function () { pm.expect(body.success).to.eql(false); pm.expect(body.code).to.eql(20001); pm.expect(body.message).to.eql('用户名或密码错误'); });"
-								]
+								],
+								"type": "text/javascript"
 							}
 						}
 					],
@@ -78,7 +78,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"mobile\":\"{{test_mobile}}\",\"password\":\"929itheima.CN032@.20260818\"}"
+							"raw": "{\"mobile\":\"17375552023\",\"password\":\"929itheima.CN032@.20260818\"}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/sys/login",
@@ -1913,15 +1913,15 @@
 		},
 		{
 			"key": "test_username",
-			"value": "postman_22635351"
+			"value": "postman_68754683"
 		},
 		{
 			"key": "test_mobile",
-			"value": "13922635351"
+			"value": "13968754683"
 		},
 		{
 			"key": "test_work_number",
-			"value": "PM22635351"
+			"value": "PM68754683"
 		},
 		{
 			"key": "test_updated_username",

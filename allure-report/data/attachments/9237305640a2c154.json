@@ -1,0 +1,10 @@
+{
+    "X-Powered-By": "Express",
+    "date": "Sun, 30 Aug 2026 12:59:37 GMT",
+    "keep-alive": "timeout=60",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+    "connection": "close",
+    "Vary": "Accept-Encoding",
+    "Content-Encoding": "br"
+}

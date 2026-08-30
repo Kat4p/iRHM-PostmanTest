@@ -1,0 +1,11 @@
+{
+    "Authorization": "88a31b5a-0e36-48d9-b451-bcaac73cad58",
+    "User-Agent": "PostmanRuntime/7.39.1",
+    "Accept": "*/*",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "656a9b8c-1445-4a27-a566-fcd4a6b0c410",
+    "Host": "localhost:8090",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
+    "Cookie": "JSESSIONID=88a31b5a-0e36-48d9-b451-bcaac73cad58"
+}

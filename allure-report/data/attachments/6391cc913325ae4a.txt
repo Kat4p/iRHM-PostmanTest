@@ -1,0 +1,7 @@
+if (pm.info.requestName.indexOf('添加员工') !== -1) {
+  var suffix = Date.now().toString().slice(-8);
+  pm.collectionVariables.set('test_username', 'postman_' + suffix);
+  pm.collectionVariables.set('test_mobile', '139' + suffix);
+  pm.collectionVariables.set('test_work_number', 'PM' + suffix);
+}
+if (pm.info.requestName.indexOf('修改员工') !== -1) { pm.collectionVariables.set('test_updated_username', 'postman_updated_' + Date.now().toString().slice(-8)); }

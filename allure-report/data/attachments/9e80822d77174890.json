@@ -1,0 +1,11 @@
+{
+    "X-Powered-By": "Express",
+    "date": "Sun, 30 Aug 2026 12:59:28 GMT",
+    "set-cookie": "rememberMe=deleteMe; Path=/; Max-Age=0; Expires=Sat, 29-Aug-2026 12:59:28 GMT; SameSite=lax",
+    "keep-alive": "timeout=60",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+    "connection": "close",
+    "Vary": "Accept-Encoding",
+    "Content-Encoding": "br"
+}
